@@ -104,7 +104,7 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - if: env.SDK == 'typescript'
-        run: npm publish artifacts/*.tgz --access public --provenance
+        run: npm publish ./artifacts/*.tgz --access public --provenance
       - if: env.SDK == 'python'
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
