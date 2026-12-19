@@ -15,7 +15,7 @@ fn contract() -> Result<(), Error> {
     assert_eq!(page.data[0].name.as_deref(), Some("Pies"));
     filters.push(("cursor", page.next_cursor.as_deref().unwrap()));
     c.list_species(&filters)?;
-    c.get_species(id, &[("lang", "pl")])?;
+    c.get_species(id, &[("lang", "pt-BR")])?;
     c.list_breeds(id, &[("kind", "mixed")])?;
     c.get_breed(id, &[])?;
     c.list_taxa(&[("rank", "genus")])?;

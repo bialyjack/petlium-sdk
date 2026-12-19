@@ -32,8 +32,51 @@ public final class Models {
         Double sd_cm,
         Double sd_kg,
         String sex,
-        Double years_at_birth
-    ) {}
+        Double years_at_birth,
+        Double observed_max_kg,
+        Double observed_min_kg
+    ) {
+        // Retain the constructor used by 0.1.0 callers.
+        public Profile(
+            List<String> sources,
+            String species_id,
+            String breed_id,
+            Double ci95_high,
+            Double ci95_low,
+            String code,
+            Double max_kg_exclusive,
+            Integer max_months_exclusive,
+            Double mean_cm,
+            Double mean_kg,
+            Double median_kg,
+            Integer min_age_months,
+            Double min_kg,
+            Integer min_months,
+            String name,
+            Map<String, String> names,
+            Double observed_max_cm,
+            Double observed_min_cm,
+            Double p25_kg,
+            Double p75_kg,
+            String population,
+            Integer sample_size,
+            String scheme,
+            Double sd_cm,
+            Double sd_kg,
+            String sex,
+            Double years_at_birth
+        ) {
+            this(
+                sources, species_id, breed_id, ci95_high,
+                ci95_low, code, max_kg_exclusive, max_months_exclusive,
+                mean_cm, mean_kg, median_kg, min_age_months,
+                min_kg, min_months, name, names,
+                observed_max_cm, observed_min_cm, p25_kg, p75_kg,
+                population, sample_size, scheme, sd_cm,
+                sd_kg, sex, years_at_birth,
+                null, null);
+        }
+    }
 
     public record ColorSource(String system, String kind, String url) {}
 

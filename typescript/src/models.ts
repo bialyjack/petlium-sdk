@@ -116,7 +116,9 @@ export interface Profile {
   name?: string | null;
   names?: Record<string, string> | null;
   observed_max_cm?: number | null;
+  observed_max_kg?: number | null;
   observed_min_cm?: number | null;
+  observed_min_kg?: number | null;
   p25_kg?: number | null;
   p75_kg?: number | null;
   population?: string | null;

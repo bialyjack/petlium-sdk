@@ -6,7 +6,7 @@ const page = await c.listSpecies(filters);
 const id = page.data[0].id;
 assert.equal(page.data[0].name, "Pies");
 await c.listSpecies({ ...filters, cursor: page.next_cursor });
-await c.getSpecies(id, { lang: "pl" });
+await c.getSpecies(id, { lang: "pt-BR" });
 await c.listBreeds(id, { kind: "mixed" });
 await c.getBreed(id);
 await c.listTaxa({ rank: "genus" });

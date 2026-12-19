@@ -25,7 +25,7 @@ func main() {
 	f["cursor"] = *page.NextCursor
 	_, err = c.ListSpecies(ctx, f)
 	check(err)
-	_, err = c.GetSpecies(ctx, id, p.Filters{"lang": "pl"})
+	_, err = c.GetSpecies(ctx, id, p.Filters{"lang": "pt-BR"})
 	check(err)
 	_, err = c.ListBreeds(ctx, id, p.Filters{"kind": "mixed"})
 	check(err)

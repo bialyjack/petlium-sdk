@@ -16,3 +16,5 @@ for (const species of page.data) {
 ```
 
 The SDK connects to `https://api.petlium.dev` by default. No API key is required. Optionally set `PETLIUM_API_KEY` on your server to track usage under your partner account. Only override `PETLIUM_API_URL` with a trusted origin.
+
+For regional labels, pass a tag such as `pt-BR` in `lang`. See [localized names and fallback](https://github.com/bialyjack/petlium-sdk#localized-names).

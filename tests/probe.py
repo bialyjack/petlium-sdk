@@ -6,7 +6,7 @@ page = c.list_species(**filters)
 assert page["data"][0]["name"] == "Pies"
 sid = page["data"][0]["id"]
 c.list_species(**filters, cursor=page["next_cursor"])
-c.get_species(sid, lang="pl")
+c.get_species(sid, lang="pt-BR")
 c.list_breeds(sid, kind="mixed")
 c.get_breed(sid)
 c.list_taxa(rank="genus")

@@ -6,7 +6,7 @@ page = c.list_species(**filters)
 id = page["data"].first["id"]
 raise unless page["data"].first["name"] == "Pies"
 c.list_species(**filters, cursor: page["next_cursor"])
-c.get_species(id, lang: "pl")
+c.get_species(id, lang: "pt-BR")
 c.list_breeds(id, kind: "mixed")
 c.get_breed(id)
 c.list_taxa(rank: "genus")

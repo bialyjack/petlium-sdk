@@ -43,6 +43,17 @@ Set `PETLIUM_API_URL` only to a trusted origin without a path. Anyone controllin
 
 Clients use 10-second timeouts and do not follow redirects or schedule rate-limit retries. HTTP errors expose the status and the raw `Retry-After` header when present. On 429, wait for the indicated number of seconds before retrying. All keys for a partner share the limit.
 
+## Localized names
+
+Pass a language tag through `lang` on operations that support it. For example, in TypeScript, call `client.getSpecies(id, { lang: "pt-BR" })` for the selected dog. The same ID displays as **Cachorro** in Brazil and **Cão** with `pt-PT` in Portugal. Store the ID and cache labels by both ID and language.
+
+- **30 base languages** — `ar`, `bg`, `cs`, `da`, `de`, `el`, `en`, `es`, `fi`, `fr`, `hi`, `hr`, `hu`, `id`, `it`, `ja`, `ko`, `lt`, `nb`, `nl`, `pl`, `pt`, `ro`, `ru`, `sk`, `sr`, `sv`, `tr`, `uk`, `zh`.
+- **6 regional and script variants** — `pt-BR`, `pt-PT`, `sr-Cyrl`, `sr-Latn`, `zh-Hans`, `zh-Hant`.
+
+The API prefers `lang` over `Accept-Language`. With only the header, it checks preferences per record in weighted order and skips entries with `q=0`. A requested variant can fall back to its base language and then English. Display `name`. To require an exact translation, check the canonical key in `names` where available (for example, `zh-Hant` for `zh-TW`). Profile coverage varies.
+
+See the [multilingual form recipe](https://github.com/bialyjack/petlium-integration-cookbook/blob/main/recipes/localization.md).
+
 ## Operations
 
 These methods cover the 15 GET operations in [Petlium's OpenAPI document](openapi/petlium.json). Python, Rust and Ruby use snake case. Go capitalizes the first letter. Pass the ID before any filters. Go takes a context first.
