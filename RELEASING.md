@@ -5,9 +5,9 @@
 Pull requests and pushes to main run seven test and build jobs. Download the archives from the Actions run. They contain SDK code and are accessible to repository readers.
 
 1. Choose a language and a stable semantic version. Update its manifest and lockfile where applicable. Go and PHP use the Git tag directly. Go v2 requires a new module path.
-2. Merge to main and check that all jobs pass. Check the tag locally with `python3 scripts/version.py typescript/v0.1.0`.
+2. Merge to main and check that all jobs pass. Check the tag locally with `python3 scripts/version.py typescript/v0.2.0`.
 3. Run **Release SDK** manually on main with the proposed tag to rehearse the checks and checksum generation. Leave `publish_existing` unchecked for a dry run.
-4. To release, tag a verified commit on main with `git tag -a typescript/v0.1.0 -m 'TypeScript 0.1.0'` and push that tag with `git push origin refs/tags/typescript/v0.1.0`. Use the matching directory name for each language. Protect release tags and limit tag creation to maintainers.
+4. To release, tag a verified commit on main with `git tag -a typescript/v0.2.0 -m 'TypeScript 0.2.0'` and push that tag with `git push origin refs/tags/typescript/v0.2.0`. Use the matching directory name for each language. Protect release tags and limit tag creation to maintainers.
 
 The tag workflow tests all seven clients, then creates a GitHub Release with the selected artifacts and SHA-256 checksums. Release artifacts are public. Never embed credentials in a release. Use new versions for subsequent releases.
 

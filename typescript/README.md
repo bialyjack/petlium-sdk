@@ -1,6 +1,6 @@
 # Petlium for TypeScript
 
-Use Node.js 20+ on the server. Run `npm install petlium@0.1.0` in your ESM application.
+Use Node.js 20+ on the server. Run `npm install petlium@0.2.0` in your ESM application.
 
 ```ts
 import { Petlium } from "petlium";

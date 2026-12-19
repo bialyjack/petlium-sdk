@@ -3,7 +3,7 @@
 With PHP 8.1+ and cURL, run this command from your Composer project.
 
 ```sh
-composer require petlium/sdk:0.1.0
+composer require petlium/sdk:0.2.0
 ```
 
 ```php

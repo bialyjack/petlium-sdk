@@ -7,7 +7,7 @@ on:
       tag:
         description: SDK tag to validate
         required: true
-        default: typescript/v0.1.0
+        default: typescript/v0.2.0
       publish_existing:
         description: Publish a verified Python or Ruby GitHub release to its registry
         type: boolean
@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 
-concurrency: release-${{ github.ref }}
+concurrency: release-${{ github.ref }}-${{ inputs.tag }}
 
 jobs:
   version:

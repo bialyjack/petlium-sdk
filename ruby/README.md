@@ -1,6 +1,6 @@
 # Petlium for Ruby
 
-Add `gem "petlium", "0.1.0"` to your Gemfile and run `bundle install`.
+Add `gem "petlium", "0.2.0"` to your Gemfile and run `bundle install`.
 
 ```ruby
 require "petlium"
