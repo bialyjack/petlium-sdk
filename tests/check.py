@@ -23,7 +23,7 @@ filters = {"q": "żółć & +", "has_breeds": "true", "lang": "pl", "limit": "1"
 cases = [
     ("species", filters, 200, dict(data=[species], next_cursor=CURSOR)),
     ("species", dict(filters, cursor=CURSOR), 200, dict(data=[], next_cursor=None)),
-    (f"species/{ID}", {"lang": "pl"}, 200, species),
+    (f"species/{ID}", {"lang": "pt-BR"}, 200, species),
     (f"species/{ID}/breeds", {"kind": "mixed"}, 200, dict(data=[breed], next_cursor=None)),
     (f"breeds/{ID}", {}, 200, breed),
     ("taxa", {"rank": "genus"}, 200, dict(data=[taxon], next_cursor=None)),

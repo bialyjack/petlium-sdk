@@ -11,7 +11,7 @@ class Check {
         if (!"Pies".equals(page.data().get(0).name())) throw new AssertionError();
         filters.put("cursor", page.next_cursor());
         c.listSpecies(filters);
-        c.getSpecies(id, Map.of("lang", "pl"));
+        c.getSpecies(id, Map.of("lang", "pt-BR"));
         c.listBreeds(id, Map.of("kind", "mixed"));
         c.getBreed(id, Map.of());
         c.listTaxa(Map.of("rank", "genus"));

@@ -8,7 +8,7 @@ $page = $c->listSpecies($filters);
 $id = $page['data'][0]['id'];
 if ($page['data'][0]['name'] !== 'Pies') throw new Exception();
 $c->listSpecies($filters + ['cursor' => $page['next_cursor']]);
-$c->getSpecies($id, ['lang' => 'pl']);
+$c->getSpecies($id, ['lang' => 'pt-BR']);
 $c->listBreeds($id, ['kind' => 'mixed']);
 $c->getBreed($id);
 $c->listTaxa(['rank' => 'genus']);

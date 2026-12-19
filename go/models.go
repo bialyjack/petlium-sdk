@@ -124,7 +124,9 @@ type Profile struct {
 	Name               *string           `json:"name"`
 	Names              map[string]string `json:"names"`
 	ObservedMaxCm      *float64          `json:"observed_max_cm"`
+	ObservedMaxKg      *float64          `json:"observed_max_kg"`
 	ObservedMinCm      *float64          `json:"observed_min_cm"`
+	ObservedMinKg      *float64          `json:"observed_min_kg"`
 	P25Kg              *float64          `json:"p25_kg"`
 	P75Kg              *float64          `json:"p75_kg"`
 	Population         *string           `json:"population"`
