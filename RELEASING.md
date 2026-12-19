@@ -28,6 +28,6 @@ Automatic tag publication requires a public repository and the repository variab
 The Go tag itself is visible immediately when pushed. The external publication switch cannot hide Git tags on a public repository. npm, PyPI, RubyGems and PHP use the packaged artifacts. Cargo builds the crate from the tagged checkout and Maven rebuilds and signs the Java artifacts. If a registry upload fails, fix the configuration and rerun only failed jobs after checking the registry for an existing version.
 
 
-## Publish an existing Python or Ruby release
+## Publish an existing TypeScript, Python or Ruby release
 
 For a tested GitHub release that predates registry setup, verify the release assets and their SHA256SUMS file against the original build. Set repository variables `PUBLISH_EXISTING_TAG` to the exact tag and `PUBLISH_EXISTING_SHA256` to the SHA-256 digest of the SHA256SUMS file. Run **Release SDK** on main with that tag and `publish_existing` checked. This publishes the existing files without rebuilding or changing the tag, independently of automatic tag publication. Remove both variables after the run. Confirm the uploaded checksums at the registry.
