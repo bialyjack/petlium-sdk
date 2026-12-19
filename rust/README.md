@@ -1,6 +1,6 @@
 # Petlium for Rust
 
-Run `cargo add petlium@=0.1.0` in your application. This client uses blocking I/O.
+Run `cargo add petlium@=0.2.0` in your application. This client uses blocking I/O.
 
 ```rust
 fn main() -> Result<(), petlium::Error> {

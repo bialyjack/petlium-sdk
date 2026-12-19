@@ -2,19 +2,19 @@
 
 Choose a server-side client to search the reference catalog, display localized names and look up saved IDs. All seven SDKs use `https://api.petlium.dev` by default. Try the [species search examples](https://github.com/bialyjack/petlium-integration-cookbook/blob/main/recipes/sdks.md) without an API key.
 
-## Install 0.1.0
+## Install 0.2.0
 
 Each [GitHub release](https://github.com/bialyjack/petlium-sdk/releases) includes SHA-256 checksums. Choose one SDK. These commands work without cloning this repository.
 
 | SDK | Install in your project |
 | --- | --- |
-| [TypeScript](https://www.npmjs.com/package/petlium/v/0.1.0) | `npm install petlium@0.1.0` |
-| [Go](https://github.com/bialyjack/petlium-sdk/releases/tag/go/v0.1.0) | `go get github.com/bialyjack/petlium-sdk/go@v0.1.0` |
-| [Rust](https://crates.io/crates/petlium/0.1.0) | `cargo add petlium@=0.1.0` |
-| [Python](https://pypi.org/project/petlium/0.1.0/) | `python -m pip install petlium==0.1.0` |
-| [PHP](https://packagist.org/packages/petlium/sdk) | `composer require petlium/sdk:0.1.0` |
-| [Ruby](https://rubygems.org/gems/petlium/versions/0.1.0) | `gem install petlium -v 0.1.0` |
-| [Java](https://github.com/bialyjack/petlium-sdk/releases/tag/java/v0.1.0) | Add the [JAR](https://github.com/bialyjack/petlium-sdk/releases/download/java/v0.1.0/petlium-0.1.0.jar) and `com.google.code.gson:gson:2.13.2` to your classpath. |
+| [TypeScript](https://www.npmjs.com/package/petlium/v/0.2.0) | `npm install petlium@0.2.0` |
+| [Go](https://github.com/bialyjack/petlium-sdk/releases/tag/go/v0.2.0) | `go get github.com/bialyjack/petlium-sdk/go@v0.2.0` |
+| [Rust](https://crates.io/crates/petlium/0.2.0) | `cargo add petlium@=0.2.0` |
+| [Python](https://pypi.org/project/petlium/0.2.0/) | `python -m pip install petlium==0.2.0` |
+| [PHP](https://packagist.org/packages/petlium/sdk) | `composer require petlium/sdk:0.2.0` |
+| [Ruby](https://rubygems.org/gems/petlium/versions/0.2.0) | `gem install petlium -v 0.2.0` |
+| [Java](https://github.com/bialyjack/petlium-sdk/releases/tag/java/v0.2.0) | Use `dev.petlium:petlium:0.2.0` from Maven Central or add the [JAR](https://github.com/bialyjack/petlium-sdk/releases/download/java/v0.2.0/petlium-0.2.0.jar) and `com.google.code.gson:gson:2.13.2` to your classpath. |
 
 ## Build from source
 

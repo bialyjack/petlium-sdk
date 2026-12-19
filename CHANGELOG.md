@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-12-19
 
 - Documented language preferences, variant fallback and exact labels. Tested regional tags across all seven clients.
-- Synced OpenAPI and exposed optional observed weight bounds on typed profiles.
+- Synced OpenAPI and exposed optional observed weight bounds on typed profiles. Rust callers constructing a Profile literal must supply observed_min_kg and observed_max_kg (use None when unknown).
 
 ## 0.1.0 — 2026-12-17
 

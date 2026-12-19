@@ -3,7 +3,7 @@
 Run this command from your application module.
 
 ```sh
-go get github.com/bialyjack/petlium-sdk/go@v0.1.0
+go get github.com/bialyjack/petlium-sdk/go@v0.2.0
 ```
 
 ```go

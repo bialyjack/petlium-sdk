@@ -1,12 +1,12 @@
 # Petlium for Java
 
-With JDK 17+, run `mvn install` in this directory. Add the dependency to your application's Maven project.
+With JDK 17+, add this dependency from Maven Central to your application's Maven project.
 
 ```xml
 <dependency>
   <groupId>dev.petlium</groupId>
   <artifactId>petlium</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
