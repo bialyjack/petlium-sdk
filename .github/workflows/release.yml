@@ -9,7 +9,7 @@ on:
         required: true
         default: typescript/v0.2.0
       publish_existing:
-        description: Publish a verified Python or Ruby GitHub release to its registry
+        description: Publish a verified TypeScript, Python or Ruby GitHub release to its registry
         type: boolean
         default: false
 
@@ -65,7 +65,7 @@ jobs:
         vars.PUBLISH_PACKAGES == 'true' && needs.version.outputs.sdk != 'go') ||
        (github.event_name == 'workflow_dispatch' && inputs.publish_existing &&
         github.ref == 'refs/heads/main' && inputs.tag == vars.PUBLISH_EXISTING_TAG &&
-        (needs.version.outputs.sdk == 'python' || needs.version.outputs.sdk == 'ruby')))
+        (needs.version.outputs.sdk == 'typescript' || needs.version.outputs.sdk == 'python' || needs.version.outputs.sdk == 'ruby')))
     environment: ${{ needs.version.outputs.sdk }}
     runs-on: ubuntu-24.04
     permissions:
