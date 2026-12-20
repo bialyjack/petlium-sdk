@@ -17,7 +17,7 @@ for sdk in "$@"; do
     php) python3 tests/check.py php tests/check.php ;;
     ruby) python3 tests/check.py ruby tests/check.rb ;;
     java)
-      mvn -q -f java/pom.xml package dependency:copy-dependencies
+      mvn -q -f java/pom.xml package org.apache.maven.plugins:maven-dependency-plugin:3.7.0:copy-dependencies
       python3 tests/check.py java -cp 'java/target/classes:java/target/dependency/*' tests/Check.java ;;
     *) echo "Unknown SDK" >&2; exit 1 ;;
   esac

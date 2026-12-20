@@ -62,7 +62,7 @@ jobs:
     if: |
       !cancelled() && needs.version.result == 'success' && github.event.repository.private == false &&
       ((github.event_name == 'push' && needs.release.result == 'success' &&
-        vars.PUBLISH_PACKAGES == 'true' && needs.version.outputs.sdk != 'go') ||
+        vars.PUBLISH_PACKAGES == 'true' && needs.version.outputs.sdk != 'go' && needs.version.outputs.sdk != 'php') ||
        (github.event_name == 'workflow_dispatch' && inputs.publish_existing &&
         github.ref == 'refs/heads/main' && inputs.tag == vars.PUBLISH_EXISTING_TAG &&
         (needs.version.outputs.sdk == 'typescript' || needs.version.outputs.sdk == 'python' || needs.version.outputs.sdk == 'ruby')))
@@ -127,12 +127,6 @@ jobs:
           owner: '258653' # bialyjack
       - if: env.SDK == 'ruby'
         run: gem push artifacts/*.gem
-      - if: env.SDK == 'php'
-        env:
-          PHP_MIRROR_KEY: ${{ secrets.PHP_MIRROR_KEY }}
-          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
-          MIRROR: ${{ vars.PHP_MIRROR }}
-        run: ./scripts/publish-php.sh
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         if: env.SDK == 'java'
         with:
@@ -150,10 +144,33 @@ jobs:
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: mvn -B -ntp -f java/pom.xml -Pcentral deploy
 
+  mirror:
+    needs: [version, release]
+    if: github.event_name == 'push' && needs.version.outputs.sdk == 'php' && vars.PUBLISH_PACKAGES == 'true' && github.repository == 'bialyjack/petlium-sdk'
+    environment: php
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: php
+          path: artifacts
+      - name: Request verified PHP mirror import and refresh Packagist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+          MIRROR: ${{ vars.PHP_MIRROR }}
+        run: ./scripts/publish-php.sh
+
   verify:
-    needs: [version, release, publish]
+    needs: [version, release, publish, mirror]
     if: |
-      !cancelled() && (needs.publish.result == 'success' ||
+      !cancelled() && (needs.mirror.result == 'success' || needs.publish.result == 'success' ||
       (github.event_name == 'push' && needs.release.result == 'success' && needs.version.outputs.sdk == 'go'))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
