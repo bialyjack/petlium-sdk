@@ -2,7 +2,7 @@
 
 Choose a server-side client to search the reference catalog, display localized names and look up saved IDs. All seven SDKs use `https://api.petlium.dev` by default. Try the [species search examples](https://github.com/bialyjack/petlium-integration-cookbook/blob/main/recipes/sdks.md) without an API key.
 
-## Install 0.2.0
+## Install
 
 Each [GitHub release](https://github.com/bialyjack/petlium-sdk/releases) includes SHA-256 checksums. Choose one SDK. These commands work without cloning this repository.
 

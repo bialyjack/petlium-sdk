@@ -25,6 +25,9 @@ jobs:
         if: matrix.sdk == 'typescript'
         with:
           node-version: 24
+      - name: Test registry version tracking
+        if: matrix.sdk == 'python'
+        run: python3 -m unittest discover -s tests -p test_published.py
       - name: Test against the shared HTTP contract
         run: ./tests/run.sh "${{ matrix.sdk }}"
       - name: Package
