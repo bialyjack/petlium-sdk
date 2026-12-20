@@ -88,7 +88,7 @@ jobs:
           gh release download "$TAG" --pattern SHA256SUMS
           echo "$EXPECTED_MANIFEST  SHA256SUMS" | sha256sum --check
           mkdir artifacts
-          while read -r hash file; do
+          while read -r _ file; do
             [[ "$file" =~ ^artifacts/petlium-[a-zA-Z0-9._-]+$ ]]
             gh release download "$TAG" --pattern "${file#artifacts/}" --dir artifacts
           done < SHA256SUMS
