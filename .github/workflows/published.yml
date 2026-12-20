@@ -1,0 +1,31 @@
+name: Update published SDK versions
+on:
+  workflow_run:
+    workflows: ["Release SDK"]
+    types: [completed]
+  schedule:
+    - cron: "27 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency: published-sdk-versions
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Refresh verified versions from stable GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/published.py --sync
+      - name: Commit changed installation instructions
+        run: |
+          git add published.json README.md ./*/README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m 'Update verified SDK versions'
+          git push origin HEAD:main

@@ -19,10 +19,10 @@ Automatic tag publication requires a public repository and the repository variab
 | --- | --- | --- |
 | typescript | npm package `petlium` | Secure the package name and configure npm trusted publishing for owner `bialyjack`, repository `petlium-sdk`, workflow `release.yml`, environment `typescript`. Bootstrap the first version with an authorized npm account if required. |
 | python | PyPI project `petlium` | Set a pending or existing trusted publisher for the same owner, repository and workflow, environment `python`. |
-| rust | crates.io crate `petlium` | Set the environment secret `CARGO_REGISTRY_TOKEN` with publishing access. |
+| rust | crates.io crate `petlium` | Use the GitHub trusted publisher for `bialyjack/petlium-sdk`, workflow `release.yml`, environment `rust`. The action obtains a temporary token. |
 | ruby | RubyGems gem `petlium` | Configure a trusted publisher for the same repository and workflow, environment `ruby`, under RubyGems account `bialyjack` (258653). |
 | java | Maven Central `dev.petlium:petlium` | Verify the namespace, publish the signing public key and set `CENTRAL_USERNAME`, `CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` as environment secrets. Use Central token credentials. |
-| php | Packagist `petlium/sdk` | Prepare a public GitHub mirror with composer.json at its root, register it on Packagist and enable its webhook. Set environment variable `PHP_MIRROR` to owner/repository and secret `PHP_MIRROR_TOKEN` to a token with contents write on that mirror only. The workflow pushes a standalone version tag containing just the tested PHP archive. |
+| php | Packagist `petlium/sdk` | Prepare a public GitHub mirror with composer.json at its root, register it on Packagist and set `PHP_MIRROR=bialyjack/petlium-sdk-php`. Store a write deploy key for that mirror as `PHP_MIRROR_KEY` and the safe Packagist API token as `PACKAGIST_TOKEN` in the php environment. The workflow pushes main and the tag atomically and requests a refresh. |
 | go | Go modules | The `go/vX.Y.Z` tag is the release. Go clients can discover the tag as soon as it is pushed. |
 
 The Go tag itself is visible immediately when pushed. The external publication switch cannot hide Git tags on a public repository. npm, PyPI, RubyGems and PHP use the packaged artifacts. Cargo builds the crate from the tagged checkout and Maven rebuilds and signs the Java artifacts. If a registry upload fails, fix the configuration and rerun only failed jobs after checking the registry for an existing version.
@@ -31,3 +31,11 @@ The Go tag itself is visible immediately when pushed. The external publication s
 ## Publish an existing TypeScript, Python or Ruby release
 
 For a tested GitHub release that predates registry setup, verify the release assets and their SHA256SUMS file against the original build. Set repository variables `PUBLISH_EXISTING_TAG` to the exact tag and `PUBLISH_EXISTING_SHA256` to the SHA-256 digest of the SHA256SUMS file. Run **Release SDK** on main with that tag and `publish_existing` checked. This publishes the existing files without rebuilding or changing the tag, independently of automatic tag publication. Remove both variables after the run. Confirm the uploaded checksums at the registry.
+
+## Version tracking
+
+Push each tag separately. Wait for the registry verification step before announcing an SDK. If an upload succeeded but verification timed out, retry only the verification job. Never move a released tag. For PHP, check the mirror and Packagist before retrying.
+
+After a successful run, **Update published SDK versions** checks stable GitHub releases against the registries. It also runs every six hours and on demand. Only downloadable packages advance `published.json` and README installation commands. Keep the installation table at the last available version while preparing the next release.
+
+The Petlium and Integration Cookbook repositories each run **Sync SDK versions** hourly and on demand. They read version data from the default branch and commit only their own version changes. After an urgent release run the producer first, then the consumers. The website follows the regular signed Blue-Green release procedure. No production host credentials are used by SDK workflows.
